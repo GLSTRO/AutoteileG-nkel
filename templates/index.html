@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="py-5 text-center">
+    <div class="container py-4">
+        <p class="text-secondary text-uppercase small mb-2" style="letter-spacing: 0.05em;">
+            Autoteile-Großhandel · Aachen-Laurensberg
+        </p>
+        <h1 class="display-5 fw-medium mb-3">Das richtige Teil. Schnell verfügbar.</h1>
+        <p class="lead text-secondary mx-auto mb-4" style="max-width: 600px;">
+            Markenteile für Werkstätten und Privatkunden.
+            Persönliche Beratung, eingespieltes Team, Lager direkt vor Ort.
+        </p>
+        <div class="d-flex gap-2 justify-content-center flex-wrap">
+            <a href="{{ url_for('kontakt') }}#anfrage" class="btn btn-crimson px-4">Teil anfragen</a>
+            <a href="tel:{{ firma.tel_link }}" class="btn btn-outline-dark px-4">
+                <i class="bi bi-telephone me-1"></i>{{ firma.tel }}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Trust-Strip -->
+<section class="trust-strip border-top border-bottom py-5">
+    <div class="container">
+        <div class="row g-4 text-center text-md-start">
+            <div class="col-md-4">
+                <div class="h3 fw-medium mb-1">Über 50 Jahre</div>
+                <p class="text-secondary mb-0">Erfahrung in Aachen</p>
+            </div>
+            <div class="col-md-4">
+                <div class="h3 fw-medium mb-1">Werkstatt-Partner</div>
+                <p class="text-secondary mb-0">Fachkunden willkommen</p>
+            </div>
+            <div class="col-md-4">
+                <div class="h3 fw-medium mb-1">Ersatzteil-Recherche</div>
+                <p class="text-secondary mb-0">Wir finden das passende Teil</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sortiment-Vorschau -->
+<section class="container py-5">
+    <h2 class="fw-medium mb-1">Sortiment</h2>
+    <p class="text-secondary mb-4">Ein Auszug aus unserem Lager</p>
+
+    <div class="row g-3">
+        {% set kategorien = [
+            ('bi-disc', 'Bremsen & Verschleißteile', 'Beläge, Scheiben, Sattel'),
+            ('bi-funnel', 'Filter & Öle', 'Luft, Öl, Kraftstoff, Innenraum'),
+            ('bi-lightbulb', 'Beleuchtung & Elektrik', 'Lampen, Batterien, Sensoren'),
+            ('bi-arrow-down-up', 'Fahrwerk & Lenkung', 'Stoßdämpfer, Federn, Spurstangen'),
+            ('bi-car-front', 'Karosserie', 'Stoßstangen, Spiegel, Bleche'),
+            ('bi-tools', 'Werkzeug & Zubehör', 'Werkstattbedarf, Pflege')
+        ] %}
+        {% for icon, titel, beschreibung in kategorien %}
+            <div class="col-md-6 col-lg-4">
+                <div class="border rounded p-3 h-100 bg-white sortiment-card">
+                    <i class="bi {{ icon }} fs-4 text-secondary mb-2 d-block"></i>
+                    <h6 class="fw-medium mb-1">{{ titel }}</h6>
+                    <p class="text-secondary small mb-0">{{ beschreibung }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('sortiment') }}" class="btn btn-outline-dark">Komplettes Sortiment ansehen</a>
+    </div>
+</section>
+
+<!-- Anfrage-Vorschau -->
+<section class="bg-light border-top py-5">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-md-6">
+                <h2 class="fw-medium mb-2">Sie suchen ein bestimmtes Teil?</h2>
+                <p class="text-secondary mb-3">
+                    Schreiben Sie uns Fahrzeug, Baujahr und das gewünschte Teil —
+                    wir prüfen die Verfügbarkeit und melden uns zurück.
+                </p>
+                <a href="{{ url_for('kontakt') }}#anfrage" class="btn btn-crimson">Jetzt Anfrage stellen</a>
+            </div>
+            <div class="col-md-6">
+                <h2 class="fw-medium mb-2">Vorbeikommen</h2>
+                <address class="mb-2">
+                    <strong>{{ firma.strasse }}</strong><br>
+                    <span class="text-secondary">{{ firma.plz_ort }}</span>
+                </address>
+                <p class="mb-1">{{ firma.oeffnung_woche }}</p>
+                <p class="mb-2">{{ firma.oeffnung_sa }}</p>
+                <a href="tel:{{ firma.tel_link }}" class="text-dark text-decoration-none fw-medium">
+                    <i class="bi bi-telephone me-1"></i>{{ firma.tel }}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

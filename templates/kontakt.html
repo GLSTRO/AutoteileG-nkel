@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Kontakt — Autoteile Günkel Aachen{% endblock %}
+{% block meta_description %}So erreichen Sie uns: Telefon, E-Mail, Anfahrt und unser Anfrageformular für Ersatzteil-Recherche.{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h1 class="fw-medium mb-2">Kontakt</h1>
+    <p class="lead text-secondary mb-5">So erreichen Sie uns.</p>
+
+    <div class="row g-5">
+
+        <!-- Kontaktdaten -->
+        <div class="col-md-5">
+            <h2 class="h4 fw-medium mb-3">Adresse & Öffnungszeiten</h2>
+            <address class="mb-4">
+                <strong>{{ firma.name }}</strong><br>
+                {{ firma.inhaber }}<br>
+                {{ firma.strasse }}<br>
+                {{ firma.plz_ort }}
+            </address>
+
+            <p class="mb-1"><strong>Öffnungszeiten</strong></p>
+            <p class="mb-4">
+                {{ firma.oeffnung_woche }}<br>
+                {{ firma.oeffnung_sa }}
+            </p>
+
+            <p class="mb-1">
+                <i class="bi bi-telephone me-2"></i>
+                <a href="tel:{{ firma.tel_link }}" class="text-dark">{{ firma.tel }}</a>
+            </p>
+            <p class="mb-0">
+                <i class="bi bi-envelope me-2"></i>
+                <a href="mailto:{{ firma.email }}" class="text-dark">{{ firma.email }}</a>
+            </p>
+        </div>
+
+        <!-- Anfahrt-Karte -->
+        <div class="col-md-7">
+            <h2 class="h4 fw-medium mb-3">Anfahrt</h2>
+            <div class="ratio ratio-16x9 border rounded overflow-hidden">
+                <iframe
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=6.0570%2C50.7894%2C6.0770%2C50.7994&amp;layer=mapnik&amp;marker=50.7944%2C6.0670"
+                    style="border: 0;" loading="lazy"></iframe>
+            </div>
+            <p class="small text-secondary mt-2 mb-0">
+                <a href="https://www.openstreetmap.org/?mlat=50.7944&mlon=6.0670#map=16/50.7944/6.0670"
+                   target="_blank" rel="noopener" class="text-secondary">
+                    Größere Karte anzeigen
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Anfrageformular -->
+    <hr class="my-5" id="anfrage">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="fw-medium mb-2">Teil anfragen</h2>
+            <p class="text-secondary mb-4">
+                Wir prüfen die Verfügbarkeit und melden uns zurück.
+            </p>
+
+            <form action="{{ url_for('anfrage') }}" method="post" novalidate>
+                <!-- Honeypot — von Bots ausgefüllt, von Menschen nicht -->
+                <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                    <label>Webseite (bitte leer lassen)
+                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                    </label>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label">Ihr Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">E-Mail *</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="fahrzeug" class="form-label">Fahrzeug (Modell, Baujahr)</label>
+                        <input type="text" class="form-control" id="fahrzeug" name="fahrzeug"
+                               placeholder="z.B. VW Golf VII, Bj. 2018">
+                    </div>
+                    <div class="col-12">
+                        <label for="nachricht" class="form-label">Welches Teil suchen Sie? *</label>
+                        <textarea class="form-control" id="nachricht" name="nachricht" rows="5" required></textarea>
+                    </div>
+                    <div class="col-12">
+                        <p class="small text-secondary mb-3">
+                            Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Daten gemäß unserer
+                            <a href="{{ url_for('datenschutz') }}" class="text-secondary">Datenschutzerklärung</a> zu.
+                        </p>
+                        <button type="submit" class="btn btn-crimson px-4">Anfrage senden</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

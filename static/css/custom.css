@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Autoteile Günkel — Custom Styles
+   Farbschema: Dunkelblau (#0D2B54) + Karmesinrot (#C8003B)
+   ========================================================================== */
+
+:root {
+    --crimson:    #C8003B;
+    --crimson-dk: #A30030;
+    --navy:       #0D2B54;
+    --navy-dk:    #091E3A;
+    --navy-md:    #163F72;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a1a;
+}
+
+/* ── Top-Bar ─────────────────────────────────────────────────── */
+.topbar {
+    background-color: var(--navy-dk) !important;
+    border-bottom-color: var(--navy-md) !important;
+}
+.topbar .text-secondary { color: rgba(255, 255, 255, 0.65) !important; }
+.topbar a               { color: #fff !important; }
+.topbar i               { opacity: 0.75; }
+
+/* ── Navbar ──────────────────────────────────────────────────── */
+.site-navbar {
+    background-color: var(--navy) !important;
+    border-bottom-color: var(--navy-md) !important;
+}
+.site-navbar .navbar-brand-text  { color: #fff; }
+.site-navbar .navbar-brand-sub   { color: rgba(255, 255, 255, 0.55); }
+.site-navbar .nav-link           { color: rgba(255, 255, 255, 0.80) !important; }
+.site-navbar .nav-link:hover     { color: #fff !important; }
+.site-navbar .nav-link.active    { color: #fff !important; }
+.site-navbar .navbar-toggler     { border-color: rgba(255, 255, 255, 0.3); }
+.site-navbar .navbar-toggler-icon { filter: invert(1); }
+
+/* Logo-G-Box */
+.logo-box {
+    background-color: var(--crimson) !important;
+    color: #fff !important;
+}
+
+/* ── Sortiment-Karten ────────────────────────────────────────── */
+.sortiment-card { transition: border-color 0.15s ease; }
+.sortiment-card:hover { border-color: var(--crimson) !important; }
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn-dark,
+.btn-dark:focus {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+}
+.btn-dark:hover,
+.btn-dark:active {
+    background-color: var(--navy-dk);
+    border-color: var(--navy-dk);
+    color: #fff;
+}
+.btn-outline-dark {
+    color: var(--navy);
+    border-color: var(--navy);
+}
+.btn-outline-dark:hover {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+}
+.btn-crimson,
+.btn-crimson:focus {
+    background-color: var(--crimson);
+    border-color: var(--crimson);
+    color: #fff;
+}
+.btn-crimson:hover,
+.btn-crimson:active {
+    background-color: var(--crimson-dk);
+    border-color: var(--crimson-dk);
+    color: #fff;
+}
+
+/* ── Trust-Strip ─────────────────────────────────────────────── */
+.trust-strip {
+    background-color: var(--navy) !important;
+    border-color: var(--navy-md) !important;
+}
+.trust-strip .h3             { color: #fff; }
+.trust-strip .text-secondary { color: rgba(255, 255, 255, 0.70) !important; }
+
+/* ── Footer ──────────────────────────────────────────────────── */
+.site-footer { background-color: var(--navy-dk) !important; }
+.site-footer h6             { color: #fff; }
+.site-footer p,
+.site-footer .text-secondary { color: rgba(255, 255, 255, 0.65) !important; }
+.site-footer a               { color: rgba(255, 255, 255, 0.65) !important; text-decoration: none; }
+.site-footer a:hover         { color: #fff !important; text-decoration: underline; }
+.site-footer hr              { border-color: rgba(255, 255, 255, 0.12); }
+.site-footer.border-top      { border-top-color: var(--navy-md) !important; }
+
+/* ── Karten-Icons (text-dark auf <i>) ────────────────────────── */
+i.bi.text-dark { color: var(--navy) !important; }
+
+/* ── Links mit text-dark in hellen Bereichen ─────────────────── */
+a.text-dark        { color: var(--navy) !important; }
+a.text-dark:hover  { color: var(--crimson) !important; }
+
+/* ── Hero ────────────────────────────────────────────────────── */
+section .display-5 { letter-spacing: -0.02em; }
+
+/* ── Adressen ────────────────────────────────────────────────── */
+address { font-style: normal; line-height: 1.6; }
+
+/* ── Formular ────────────────────────────────────────────────── */
+.form-control:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 0.15rem rgba(13, 43, 84, 0.15);
+}

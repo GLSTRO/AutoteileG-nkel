@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Sortiment — Autoteile Günkel Aachen{% endblock %}
+{% block meta_description %}Unser Sortiment an Kfz-Ersatzteilen: Bremsen, Filter, Öle, Beleuchtung, Fahrwerk, Karosserieteile und Werkstattbedarf.{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h1 class="fw-medium mb-2">Sortiment</h1>
+    <p class="lead text-secondary mb-5">
+        Wir führen ein breites Sortiment an Kfz-Ersatzteilen und Werkstattbedarf.
+        Hier eine Übersicht — Sie finden, was Sie brauchen, garantiert.
+    </p>
+
+    <div class="row g-4">
+        {% set kategorien = [
+            ('bi-disc', 'Bremsen & Verschleißteile', [
+                'Bremsbeläge (vorne und hinten)',
+                'Bremsscheiben',
+                'Bremssättel und Sattelträger',
+                'Bremsschläuche und -leitungen',
+                'Bremsflüssigkeit'
+            ]),
+            ('bi-funnel', 'Filter & Öle', [
+                'Luftfilter',
+                'Ölfilter',
+                'Kraftstofffilter',
+                'Innenraumfilter / Pollenfilter',
+                'Motoröl, Getriebeöl, Hydrauliköl'
+            ]),
+            ('bi-lightbulb', 'Beleuchtung & Elektrik', [
+                'Glüh- und LED-Lampen aller gängigen Sockel',
+                'Starterbatterien',
+                'Sensoren und Schalter',
+                'Zündkerzen, Glühkerzen',
+                'Sicherungen und Relais'
+            ]),
+            ('bi-arrow-down-up', 'Fahrwerk & Lenkung', [
+                'Stoßdämpfer',
+                'Federn und Federbeine',
+                'Spurstangen und Spurstangenköpfe',
+                'Querlenker',
+                'Domlager'
+            ]),
+            ('bi-car-front', 'Karosserie & Anbauteile', [
+                'Stoßstangen und Stoßfänger',
+                'Außenspiegel',
+                'Kotflügel und Bleche',
+                'Scheinwerfer und Rückleuchten',
+                'Türgriffe und Schließsysteme'
+            ]),
+            ('bi-tools', 'Werkzeug & Zubehör', [
+                'Werkstattbedarf',
+                'Pflegemittel und Reinigung',
+                'Frostschutz, Scheibenwasch-Konzentrat',
+                'Wischblätter',
+                'Zubehör und Verbrauchsmaterial'
+            ])
+        ] %}
+
+        {% for icon, titel, items in kategorien %}
+            <div class="col-md-6">
+                <div class="border rounded p-4 h-100 bg-white">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi {{ icon }} fs-3 text-dark me-3"></i>
+                        <h3 class="h5 fw-medium mb-0">{{ titel }}</h3>
+                    </div>
+                    <ul class="text-secondary small mb-0 ps-3">
+                        {% for item in items %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="alert alert-light border mt-5 text-center">
+        <p class="mb-2">Sie finden Ihr Teil nicht aufgelistet? Kein Problem.</p>
+        <a href="{{ url_for('kontakt') }}#anfrage" class="btn btn-crimson">Teil anfragen</a>
+    </div>
+</section>
+{% endblock %}

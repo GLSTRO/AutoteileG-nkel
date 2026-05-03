@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Datenschutz — Autoteile Günkel Aachen{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 800px;">
+    <h1 class="fw-medium mb-4">Datenschutzerklärung</h1>
+
+    <div class="alert alert-warning small">
+        <strong>Hinweis:</strong> Diese Datenschutzerklärung ist ein Muster und muss vor dem
+        Live-Gang individuell angepasst und rechtlich geprüft werden.
+        Für eine rechtssichere Erklärung empfehlen wir z.B. den
+        <a href="https://www.e-recht24.de/muster-datenschutzerklaerung.html" target="_blank" rel="noopener">
+            Datenschutzgenerator von e-recht24
+        </a>.
+    </div>
+
+    <h2 class="h5 fw-medium mt-4">1. Verantwortlicher</h2>
+    <p>
+        Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:<br><br>
+        {{ firma.name }}<br>
+        {{ firma.inhaber }}<br>
+        {{ firma.strasse }}<br>
+        {{ firma.plz_ort }}<br>
+        Telefon: {{ firma.tel }}<br>
+        E-Mail: {{ firma.email }}
+    </p>
+
+    <h2 class="h5 fw-medium mt-4">2. Erhebung und Speicherung personenbezogener Daten</h2>
+    <p>
+        Beim Besuch unserer Webseite werden technisch notwendige Daten
+        (z.B. IP-Adresse, Browser, Aufrufzeitpunkt) automatisch verarbeitet,
+        soweit dies für die Bereitstellung der Webseite erforderlich ist
+        (Art. 6 Abs. 1 lit. f DSGVO).
+    </p>
+
+    <h2 class="h5 fw-medium mt-4">3. Kontaktformular</h2>
+    <p>
+        Wenn Sie uns über das Kontaktformular Anfragen zukommen lassen,
+        werden Ihre Angaben zwecks Bearbeitung der Anfrage und für den Fall von
+        Anschlussfragen bei uns gespeichert (Art. 6 Abs. 1 lit. b DSGVO).
+        Diese Daten werden nicht ohne Ihre Einwilligung weitergegeben.
+    </p>
+
+    <h2 class="h5 fw-medium mt-4">4. Ihre Rechte</h2>
+    <p>
+        Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung oder
+        Einschränkung der Verarbeitung Ihrer gespeicherten Daten,
+        Widerspruchsrecht gegen die Verarbeitung sowie Recht auf
+        Datenübertragbarkeit. Wenden Sie sich dazu bitte an die oben
+        genannten Kontaktdaten.
+    </p>
+
+    <h2 class="h5 fw-medium mt-4">5. Karten-Einbindung</h2>
+    <p>
+        Wir nutzen Karten von OpenStreetMap zur Anzeige unseres Standorts.
+        Beim Aufruf der Kontaktseite wird Ihre IP-Adresse an OpenStreetMap übermittelt.
+    </p>
+
+    <p class="text-secondary small mt-4">
+        Stand: {{ current_year }}
+    </p>
+</section>
+{% endblock %}

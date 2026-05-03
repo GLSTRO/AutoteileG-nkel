@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Impressum — Autoteile Günkel Aachen{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 800px;">
+    <h1 class="fw-medium mb-4">Impressum</h1>
+
+    <div class="alert alert-warning small">
+        <strong>Hinweis:</strong> Dieses Impressum ist ein Muster und muss vor dem Live-Gang
+        vom Inhaber rechtlich geprüft und vervollständigt werden (insbesondere
+        Umsatzsteuer-ID, Handelsregister-Nummer, ggf. zuständige Aufsichtsbehörde).
+    </div>
+
+    <h2 class="h5 fw-medium mt-4">Angaben gemäß § 5 DDG</h2>
+    <p>
+        {{ firma.name }}<br>
+        {{ firma.inhaber }}<br>
+        {{ firma.strasse }}<br>
+        {{ firma.plz_ort }}<br>
+        Deutschland
+    </p>
+
+    <h2 class="h5 fw-medium mt-4">Kontakt</h2>
+    <p>
+        Telefon: {{ firma.tel }}<br>
+        E-Mail: {{ firma.email }}
+    </p>
+
+    <h2 class="h5 fw-medium mt-4">Handelsregister</h2>
+    <p>
+        Eintragung im Handelsregister<br>
+        Registergericht: [Amtsgericht Aachen]<br>
+        Registernummer: [HRA XXXX]
+    </p>
+
+    <h2 class="h5 fw-medium mt-4">Umsatzsteuer-Identifikationsnummer</h2>
+    <p>
+        Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>
+        [DE XXX XXX XXX]
+    </p>
+
+    <h2 class="h5 fw-medium mt-4">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>
+        {{ firma.inhaber }}<br>
+        {{ firma.strasse }}<br>
+        {{ firma.plz_ort }}
+    </p>
+
+    <h2 class="h5 fw-medium mt-4">Streitschlichtung</h2>
+    <p class="small text-secondary">
+        Die Europäische Kommission stellt eine Plattform zur
+        Online-Streitbeilegung (OS) bereit:
+        <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">
+            https://ec.europa.eu/consumers/odr
+        </a>.<br>
+        Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren
+        vor einer Verbraucherschlichtungsstelle teilzunehmen.
+    </p>
+</section>
+{% endblock %}

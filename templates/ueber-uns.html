@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Über uns — Autoteile Günkel Aachen{% endblock %}
+{% block meta_description %}Über Ernst Günkel Autoteile-Großhandel: Tradition, Erfahrung und persönlicher Service in Aachen-Laurensberg.{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 800px;">
+    <h1 class="fw-medium mb-3">Über uns</h1>
+
+    <p class="lead text-secondary mb-4">
+        Seit Jahrzehnten Ihr Ansprechpartner für Kfz-Ersatzteile in Aachen.
+    </p>
+
+    <!-- Platzhalter — vom Kunden befüllen lassen -->
+    <p>
+        <em class="text-secondary">[Hier kommt der Text vom Kunden hin —
+        Geschichte des Ladens, Werte, was Günkel ausmacht. Beispiel:]</em>
+    </p>
+
+    <p>
+        Was als kleiner Familienbetrieb begann, ist heute ein etablierter
+        Großhandel für Kraftwagenteile in Aachen-Laurensberg. Über die Jahre
+        haben wir ein breites Netzwerk aus Werkstätten und Privatkunden
+        aufgebaut, die uns wegen unserer persönlichen Beratung und unseres
+        Sortiments schätzen.
+    </p>
+
+    <p>
+        Wir sind ein eingespieltes Team mit einem klaren Anspruch:
+        Sie bekommen das richtige Teil — schnell, fair und kompetent beraten.
+    </p>
+
+    <h2 class="h4 fw-medium mt-5 mb-3">Inhaber</h2>
+    <p class="mb-1"><strong>{{ firma.inhaber }}</strong></p>
+    <p class="text-secondary mb-0">Inhaber von {{ firma.name }}</p>
+</section>
+{% endblock %}
